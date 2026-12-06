@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Dashboard</title>
+    <link href="/fontawesome/css/all.css" rel="stylesheet">
+    <link href="/styles.css" rel="stylesheet">
+    <link href="/fonts.css" rel="stylesheet">
+</head>
+<body class="light-gradient light-theme" id="body">
+
+    <div class="bg-image-layer" id="bgImageLayer"></div>
+    <div class="bg-overlay" id="bgOverlay"></div>
+
+    <div class="guide-line vertical" id="guideVertical"></div>
+    <div class="guide-line horizontal" id="guideHorizontal"></div>
+
+    <button class="fab" id="edit-fab" title="Edit mode"><i class="fas fa-palette"></i></button>
+    <button class="fab" id="settings-fab" title="Settings"><i class="fas fa-cog"></i></button>
+    <button class="fab" id="add-widget-fab" title="Add widget"><i class="fas fa-plus"></i></button>
+
+    <div class="modal-overlay" id="bgModal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 id="settingsTitle">Settings</h2><button class="close-modal" id="closeModalBtn"><i class="fas fa-times"></i></button></div>
+
+            <div class="section-title" id="languageTitle">Language</div>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <button class="lang-btn active" data-lang="ru" id="langRu">Russian</button>
+                <button class="lang-btn" data-lang="en" id="langEn">English</button>
+            </div>
+
+            <div class="section-title" id="bgModeTitle">Background mode</div>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <button class="bg-mode-btn lang-btn active" data-bg-mode="theme" id="bgModeTheme">Theme</button>
+                <button class="bg-mode-btn lang-btn" data-bg-mode="image" id="bgModeImage">Image</button>
+            </div>
+
+            <div id="themeSettingsBlock">
+                <div class="section-title" id="themeModeTitle">Theme mode</div>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                    <button class="btn theme-mode-btn active" data-theme-mode="static" id="themeModeStatic">Static</button>
+                    <button class="btn theme-mode-btn" data-theme-mode="schedule" id="themeModeSchedule">Scheduled</button>
+                    <button class="btn theme-mode-btn" data-theme-mode="server" id="themeModeServer">Server</button>
+                </div>
+
+                <div id="themeStaticSettings" style="display: none; margin-bottom: 15px;">
+                    <button class="btn" id="themeToggleBtn"><i class="fas fa-moon"></i> <span id="themeBtnText">Toggle theme</span></button>
+                </div>
+
+                <div id="themeScheduleSettings" style="display: none; margin-bottom: 15px;">
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <span id="lightThemeTimeLabel">Light theme from:</span>
+                        <input type="time" id="lightThemeStart" value="09:00" style="padding: 8px; border-radius: 8px; border: 1px solid #ccc; font-family: inherit;">
+                        <span id="toLabel">to</span>
+                        <input type="time" id="lightThemeEnd" value="21:00" style="padding: 8px; border-radius: 8px; border: 1px solid #ccc; font-family: inherit;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="imageSettingsBlock" style="display: none;">
+                <div class="section-title" id="uploadImageTitle">Upload your own image</div>
+                <div class="drop-zone" id="dropZone"><i class="fas fa-cloud-upload-alt"></i><div id="dropZoneText">Drag an image here or click</div><input type="file" id="fileInput" accept="image/*" style="display: none;"></div>
+
+                <div class="section-title" id="staticPhotosTitle">Static backgrounds</div>
+                <div class="preview-grid" id="staticThumbs"></div>
+
+                <div class="section-title" id="randomImageTitle">Random gradient</div>
+                <button class="btn btn-primary" id="randomImageBtn"><i class="fas fa-dice"></i> <span id="randomImageText">Random gradient</span></button>
+
+                <button class="btn" id="removeBgBtn" style="margin-top: 20px;"><i class="fas fa-eraser"></i> <span id="removeBgText">Remove background</span></button>
+            </div>
+
+            <div class="section-title" id="securityTitle">Security</div>
+            <button class="btn" id="setPinBtn"><i class="fas fa-lock"></i> <span id="setPinBtnText">Set PIN/password</span></button>
+            <div class="disable-context-menu-toggle-row">
+                <span id="hideButtonsText">Hide control buttons</span>
+                <label class="toggle-switch"><input type="checkbox" id="hideButtonsToggle"><span class="toggle-slider"></span></label>
+            </div>
+
+            <div class="section-title" id="remoteControlTitle">Remote control</div>
+            <div class="disable-context-menu-toggle-row">
+                <span id="remoteControlText">Listen to server (theme, hide settings, presets)</span>
+                <label class="toggle-switch"><input type="checkbox" id="remoteControlToggle"><span class="toggle-slider"></span></label>
+            </div>
+
+            <div class="section-title" id="contextMenuTitle">Context menu</div>
+            <div class="disable-context-menu-toggle-row">
+                <span id="contextMenuText">Disable browser's native context menu</span>
+                <label class="toggle-switch"><input type="checkbox" id="disableContextMenuToggle" checked><span class="toggle-slider"></span></label>
+            </div>
+
+            <div class="section-title" id="animationsTitle">Animations</div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;"><span id="multiplierText">Multiplier:</span><input type="range" id="animationSlider" min="0" max="10" step="0.1" value="1.0" style="flex: 1; min-width: 100px;"><input type="number" id="animationNumber" min="0" max="10" step="0.1" value="1.0" style="width: 70px;"><span>x</span></div>
+            <div style="font-size: 0.85rem; opacity: 0.7; margin-top: 5px;" id="animationHint">0 = no animations, 1 = default</div>
+
+            <div class="section-title" id="alignmentTitle">Alignment</div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;"><span id="enableSnapText">Enable snapping:</span><label class="toggle-switch"><input type="checkbox" id="snapToggle" checked><span class="toggle-slider"></span></label></div>
+
+            <div class="section-title" id="presetsTitle">Layout presets</div>
+            <div id="presetButtons">
+                <span class="preset-btn" data-preset="center" id="presetCenter">Center</span>
+                <span class="preset-btn" data-preset="left" id="presetLeft">Left</span>
+                <span class="preset-btn" data-preset="right" id="presetRight">Right</span>
+                <span class="preset-btn" data-preset="corners" id="presetCorners">Corners</span>
+            </div>
+
+            <div class="section-title" id="dataTitle">Data</div>
+            <button class="btn" id="exportBtn"><i class="fas fa-download"></i> <span id="exportText">Export settings</span></button>
+            <button class="btn" id="importBtn"><i class="fas fa-upload"></i> <span id="importText">Import settings</span></button>
+            <button class="btn btn-danger" id="resetBtn"><i class="fas fa-trash"></i> <span id="resetText">Reset all</span></button>
+            <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="addWidgetModal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 id="addWidgetTitle">Add widget</h2><button class="close-modal" id="closeAddWidgetModal"><i class="fas fa-times"></i></button></div>
+            <div class="widget-grid" id="widgetGrid"></div>
+        </div>
+    </div>
+
+    <div class="input-modal" id="quoteModal">
+        <div class="input-modal-content">
+            <h3 id="editQuoteTitle">Edit quote</h3>
+            <textarea id="quoteInput" rows="4" placeholder="Enter your quote..."></textarea>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;"><button class="btn" id="cancelQuoteBtn">Cancel</button><button class="btn btn-primary" id="saveQuoteBtn">Save</button></div>
+        </div>
+    </div>
+
+    <div class="input-modal" id="codeModal">
+        <div class="input-modal-content">
+            <h3 id="customCodeTitle">Custom JS code</h3>
+            <textarea id="codeInput" rows="6" placeholder="// widget.textContent = 'hi';"></textarea>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;"><button class="btn" id="cancelCodeBtn">Cancel</button><button class="btn btn-primary" id="saveCodeBtn">Save</button></div>
+        </div>
+    </div>
+
+    <div class="input-modal" id="pinModal">
+        <div class="input-modal-content">
+            <form id="pinForm" onsubmit="return false;">
+                <h3 id="setPinTitle">Set PIN/password</h3>
+                <input type="password" id="pinInput" placeholder="Enter PIN/password" maxlength="20" autocomplete="off">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn" id="cancelPinBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="savePinBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="input-modal" id="unlockModal">
+        <div class="input-modal-content">
+            <form id="unlockForm" onsubmit="return false;">
+                <h3 id="enterPasswordTitle">Enter password</h3>
+                <input type="password" id="unlockInput" placeholder="Password" maxlength="20" autocomplete="off">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn" id="cancelUnlockBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="unlockBtn">Unlock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="input-modal" id="urlModal">
+        <div class="input-modal-content">
+            <h3 id="enterUrlTitle">Enter website URL</h3>
+            <input type="text" id="urlInput" placeholder="https://example.com">
+            <div style="display: flex; gap: 10px; justify-content: flex-end;"><button class="btn" id="cancelUrlBtn">Cancel</button><button class="btn btn-primary" id="saveUrlBtn">Save</button></div>
+        </div>
+    </div>
+
+    <div class="input-modal" id="sizeModal">
+        <div class="input-modal-content">
+            <h3 id="setSizeTitle">Change size</h3>
+            <input type="number" id="widthInput" placeholder="Width (px)" min="100">
+            <input type="number" id="heightInput" placeholder="Height (px)" min="100">
+            <div style="display: flex; gap: 10px; justify-content: flex-end;"><button class="btn" id="cancelSizeBtn">Cancel</button><button class="btn btn-primary" id="saveSizeBtn">Save</button></div>
+        </div>
+    </div>
+
+    <div class="input-modal" id="customValueModal">
+        <div class="input-modal-content">
+            <h3 id="customValueTitle">Add custom value</h3>
+            <input type="text" id="customKeyInput" placeholder="Key (e.g. Temperature)">
+            <input type="text" id="customValueInput" placeholder="Value (e.g. 25°C)">
+            <div style="display: flex; gap: 10px; justify-content: flex-end;"><button class="btn" id="cancelCustomValueBtn">Cancel</button><button class="btn btn-primary" id="saveCustomValueBtn">Save</button></div>
+        </div>
+    </div>
+
+    <div class="input-modal" id="rawEditModal">
+        <div class="input-modal-content" style="max-width: 720px;">
+            <h3 id="rawEditTitle">Raw edit</h3>
+            <p id="rawEditHint" style="font-size:0.85rem;margin-bottom:8px;">Edit widget data as JSON or HTML template.</p>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <button class="btn raw-mode-btn active" data-raw-mode="json" id="rawModeJson">JSON</button>
+                <button class="btn raw-mode-btn" data-raw-mode="html" id="rawModeHtml">HTML</button>
+            </div>
+            <textarea id="rawEditInput" rows="16" spellcheck="false"></textarea>
+            <div id="rawEditPlaceholders" style="display:none;font-size:0.8rem;margin-top:6px;line-height:1.6;">
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:10px;">
+                <button class="btn" id="rawEditCancelBtn">Cancel</button>
+                <button class="btn btn-primary" id="rawEditSaveBtn"> Apply</button>
+            </div>
+            <div id="rawEditError" style="color:#e74c3c;font-size:0.85rem;margin-top:8px;min-height:1.2em;"></div>
+        </div>
+    </div>
+
+    <div class="input-modal" id="alertModal">
+        <div class="input-modal-content">
+            <h3 id="alertModalTitle">Notice</h3>
+            <div id="alertModalText" style="margin: 12px 0 20px; line-height: 1.5;"></div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn" id="alertModalCancel" style="display: none;">Cancel</button>
+                <button class="btn btn-primary" id="alertModalOk">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="context-menu" id="contextMenu"></div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
