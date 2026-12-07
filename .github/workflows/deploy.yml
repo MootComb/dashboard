@@ -21,7 +21,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './app/src/assets'
+          path: './app/assets'
           
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
