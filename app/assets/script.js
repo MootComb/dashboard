@@ -2289,7 +2289,12 @@ function showMultiContextMenu(x, y) {
 document.addEventListener('pointerdown', function(e) {
     if (!editMode || (remoteConfig.forceHideSettings && remoteControlEnabled)) return;
 
-    const widget = e.target.closest('.widget');
+    const target = e.target;
+    const tag = (target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable) return;
+    if (target.closest('.modal-overlay, .input-modal, .context-menu, .fab, #bgModal, #addWidgetModal')) return;
+
+    const widget = target.closest('.widget');
 
     if (e.button === 0 && !widget && multiSelectEnabled) {
         isBoxSelecting = true;
