@@ -1,0 +1,88 @@
+{
+  "theme": "light",
+  "themeMode": "schedule",
+  "lightThemeStart": "09:00",
+  "lightThemeEnd": "21:00",
+  "bgMode": "theme",
+  "widgetData": {
+    "time": {
+      "format24": true,
+      "fontFamily": "Montserrat",
+      "fontSize": "120px",
+      "fontWeight": 900,
+      "left": "29.2188px",
+      "top": "31.7266px",
+      "bottom": "auto",
+      "right": "auto",
+      "transform": "none",
+      "timezone": 0
+    },
+    "date": {
+      "left": "29.2188px",
+      "top": "212.961px",
+      "bottom": "auto",
+      "right": "auto",
+      "transform": "none",
+      "format": "full",
+      "timezone": "0"
+    },
+    "weather": {
+      "left": "29.2031px",
+      "top": "280.309px",
+      "bottom": "auto",
+      "right": "auto",
+      "transform": "none"
+    },
+    "crypto": {
+      "left": "1165.03px",
+      "top": "160.457px",
+      "bottom": "auto",
+      "right": "auto",
+      "transform": "none",
+      "fontSize": "24px",
+      "fontWeight": "400"
+    },
+    "connection-status": {
+      "left": "29.2188px",
+      "top": "1064.62px",
+      "bottom": "auto",
+      "right": "auto",
+      "transform": "none"
+    },
+    "clock-18": {
+      "left": "33.8086px",
+      "top": "31.7188px",
+      "transform": "none",
+      "bottom": "auto",
+      "right": "auto",
+      "fontSize": "160px",
+      "width": "auto",
+      "height": "auto",
+      "format24": true,
+      "fontFamily": "Montserrat",
+      "fontWeight": "bold"
+    },
+    "calendar-19": {
+      "left": "33.7969px",
+      "top": "268.531px",
+      "transform": "none",
+      "bottom": "auto",
+      "right": "auto",
+      "fontSize": "45px",
+      "width": "auto",
+      "height": "auto",
+      "format": "full",
+      "fontFamily": "Montserrat",
+      "fontWeight": "800"
+    }
+  },
+  "customImages": {},
+  "animationSpeed": 1,
+  "snapEnabled": true,
+  "widgetCounter": 33,
+  "disableSystemContextMenu": true,
+  "hideButtons": false,
+  "remoteControlEnabled": false,
+  "language": "en",
+  "customQuote": ""
+}

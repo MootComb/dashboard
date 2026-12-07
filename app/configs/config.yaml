@@ -1,0 +1,121 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+  read_timeout: 15
+  write_timeout: 15
+  idle_timeout: 120
+  static_dir: "assets"
+
+weather:
+  enabled: true
+  provider:
+    # Provider type. Supported values:
+    #   open-meteo       - free, no key, 10k calls/day, accurate multi-model data
+    #   openweathermap   - requires api_key
+    #   weatherapi       - requires api_key
+    #   custom           - use custom.url with {lat} {lon} {api_key} {units} placeholders
+    type: "open-meteo"
+    # API key is not required for open-meteo
+    api_key: ""
+    # Optional fallback providers tried in order on failure
+    fallback: []
+  locations:
+    - name: new_york
+      city: New York
+      lat: 40.7128
+      lon: -74.0060
+      units: metric
+      refresh_rate: 180
+    - name: london
+      city: London
+      lat: 51.5074
+      lon: -0.1278
+      units: metric
+      refresh_rate: 180
+    - name: tokyo
+      city: Tokyo
+      lat: 35.6895
+      lon: 139.6917
+      units: metric
+      refresh_rate: 180
+
+crypto:
+  enabled: true
+  provider:
+    # Provider type. Supported values:
+    #   binance          - free, no key, very high rate limits, BTCUSDT format
+    #   kraken           - free, no key, ~1 call/sec, XBTUSD format
+    #   coinbase         - free, no key, BTC-USD format
+    #   coingecko        - requires api_key (demo key free but very strict limits)
+    #   coinapi          - requires api_key, aggregates 400+ exchanges
+    #   cryptocompare    - requires api_key, BTC/ETH + USD format
+    #   custom           - use custom.url with {symbols} {vs_currency} {api_key} placeholders
+    type: "binance"
+    api_key: ""
+    fallback: []
+  # Symbols in Binance format: BASEQUOTE, e.g. BTCUSDT, ETHUSDT
+  currencies:
+    - "BTCUSDT"
+    - "ETHUSDT"
+  # Quote currency used by the provider
+  vs_currency: "usdt"
+  # Seconds between refreshes
+  refresh_rate: 120
+  # Convert provider response into uniform {symbol: {vs: price}} format
+  normalize: true
+
+currency:
+  enabled: true
+  provider:
+    # Provider type. Supported values:
+    #   frankfurter      - free, no key, no quotas, ECB-based data
+    #   cbr              - free, no key, RUB-based (cbr-xml-daily.ru)
+    #   ecb              - free, no key, EUR-based (via Frankfurter or direct ECB)
+    #   exchangerate     - requires api_key
+    #   openexchange     - requires api_key
+    #   custom           - use custom.url with {base} {symbols} {api_key} placeholders
+    type: "frankfurter"
+    api_key: ""
+    fallback: []
+  # Base currency for conversion rates
+  base: "USD"
+  currencies:
+    - "USD"
+    - "EUR"
+  #  - "GBP"
+  #  - "CNY"
+  #  - "JPY"
+  refresh_rate: 300
+
+theme:
+  # static = fixed theme, auto = switch based on device reachability
+  mode: "auto"
+  default_theme: "dark"
+  # Seconds between device checks in auto mode
+  check_interval: 1
+  devices:
+    - ip: "192.168.1.100"
+      theme: "light"
+      # Seconds to wait for ICMP reply
+      check_timeout: 1
+
+websocket:
+  # Seconds between server pings to clients
+  ping_interval: 30
+  # Seconds to wait for pong before dropping client
+  pong_wait: 60
+  # Seconds allowed for a single write
+  write_wait: 10
+  # Max incoming message size in bytes
+  max_message_size: 4096
+  # Outgoing per-client buffer size
+  send_buffer_size: 256
+
+remote:
+  enabled: true
+  # Preset file stored next to config.yaml
+  preset_file: "preset.json"
+  # If true, client settings UI is locked
+  force_hide_settings: true
+  # If true, clients cannot change language or theme locally
+  force_theme: true

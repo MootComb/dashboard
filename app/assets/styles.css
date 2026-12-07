@@ -1078,3 +1078,16 @@ body.dark-gradient {
     box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3) !important;
     font-weight: bold !important;
 }
+
+.widget.selected {
+    outline: 2px solid #e67e22 !important;
+    outline-offset: 4px;
+}
+
+.selection-box {
+    position: fixed;
+    border: 1px dashed #e67e22;
+    background: rgba(230, 126, 34, 0.12);
+    pointer-events: none;
+    z-index: 140;
+}

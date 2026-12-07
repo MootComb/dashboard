@@ -1,6 +1,9 @@
 // translations
 const translations = {
     ru: {
+        multiSelectTitle: 'Множественное выделение',
+        multiSelectText: 'Включить выделение:',
+        multiSelectHint: 'Shift+клик или рамка мышью',
         rawEditCancel: 'Отмена',
         rawEditApply: 'Применить',
         resetBg: 'Прозрачный фон',
@@ -152,6 +155,9 @@ const translations = {
         }
     },
     en: {
+        multiSelectTitle: 'Multi-select',
+        multiSelectText: 'Enable selection:',
+        multiSelectHint: 'Shift+click or drag a box',
         rawEditCancel: 'Cancel',
         rawEditApply: 'Apply',
         resetBg: 'Transparent background',
@@ -456,6 +462,50 @@ const widgetTypes = [
     { type: 'custom-value', name: 'Кастомное значение', icon: 'fa-tag', content: 'Ключ: Значение', defaultSize: '1rem' }
 ];
 
+function translateWeatherCity(city) {
+    const map = {
+        'moscow': 'Москва', 'st petersburg': 'Санкт-Петербург', 'novosibirsk': 'Новосибирск',
+        'yekaterinburg': 'Екатеринбург', 'kazan': 'Казань', 'nizhny novgorod': 'Нижний Новгород',
+        'chelyabinsk': 'Челябинск', 'omsk': 'Омск', 'samara': 'Самара', 'rostov-on-don': 'Ростов-на-Дону',
+        'ufa': 'Уфа', 'krasnoyarsk': 'Красноярск', 'perm': 'Пермь', 'voronezh': 'Воронеж',
+        'volgograd': 'Волгоград', 'krasnodar': 'Краснодар', 'saratov': 'Саратов', 'tyumen': 'Тюмень',
+        'tolyatti': 'Тольятти', 'izhevsk': 'Ижевск', 'barnaul': 'Барнаул', 'ulyanovsk': 'Ульяновск',
+        'irkutsk': 'Иркутск', 'khabarovsk': 'Хабаровск', 'yaroslavl': 'Ярославль', 'vladivostok': 'Владивосток',
+        'makhachkala': 'Махачкала', 'tomsk': 'Томск', 'orenburg': 'Оренбург', 'kemerovo': 'Кемерово',
+        'novokuznetsk': 'Новокузнецк', 'ryazan': 'Рязань', 'astrakhan': 'Астрахань',
+        'naberezhnye chelny': 'Набережные Челны', 'penza': 'Пенза', 'kirov': 'Киров',
+        'lipetsk': 'Липецк', 'cheboksary': 'Чебоксары', 'kaliningrad': 'Калининград', 'tula': 'Тула',
+        'kursk': 'Курск', 'stavropol': 'Ставрополь', 'magnitogorsk': 'Магнитогорск', 'sochi': 'Сочи',
+        'ivanovo': 'Иваново', 'tver': 'Тверь', 'bryansk': 'Брянск', 'belgorod': 'Белгород',
+        'nizhny tagil': 'Нижний Тагил', 'vladimir': 'Владимир', 'arkhangelsk': 'Архангельск',
+        'smolensk': 'Смоленск', 'kamensk-uralsky': 'Каменск-Уральский', 'zaykovo': 'Зайково',
+        'new york': 'Нью-Йорк', 'los angeles': 'Лос-Анджелес', 'chicago': 'Чикаго',
+        'houston': 'Хьюстон', 'phoenix': 'Финикс', 'philadelphia': 'Филадельфия'
+    };
+    return map[city.toLowerCase()] || city;
+}
+
+function translateWeatherDescription(desc) {
+    const map = {
+        'clear sky': 'ясно', 'few clouds': 'малооблачно', 'scattered clouds': 'рассеянные облака',
+        'broken clouds': 'облачно с прояснениями', 'overcast clouds': 'пасмурно',
+        'partly cloudy': 'переменная облачность', 'mostly cloudy': 'преимущественно облачно',
+        'cloudy': 'облачно', 'clear': 'ясно', 'sunny': 'солнечно',
+        'light rain': 'небольшой дождь', 'light drizzle': 'слабый дождь', 'drizzle': 'изморось',
+        'moderate rain': 'умеренный дождь', 'heavy rain': 'сильный дождь',
+        'shower rain': 'ливень', 'rain showers': 'ливневые дожди', 'light rain showers': 'небольшие ливни',
+        'rain': 'дождь', 'light snow': 'небольшой снег', 'moderate snow': 'умеренный снег',
+        'heavy snow': 'сильный снег', 'snow showers': 'снежные заряды', 'light snow showers': 'небольшие снегопады',
+        'blizzard': 'метель', 'sleet': 'мокрый снег', 'snow': 'снег',
+        'thunderstorm': 'гроза', 'thunderstorm with rain': 'гроза с дождём',
+        'thunderstorm with heavy rain': 'гроза с сильным дождём', 'light thunderstorm': 'слабая гроза',
+        'mist': 'туман', 'fog': 'туман', 'freezing fog': 'ледяной туман', 'smoke': 'смог',
+        'haze': 'дымка', 'dust': 'пыль', 'sand': 'песок', 'ash': 'пепел', 'squall': 'шквал',
+        'tornado': 'торнадо', 'windy': 'ветрено', 'unknown': 'неизвестно'
+    };
+    return map[desc] || desc;
+}
+
 // helpers
 function t(key) {
     return translations[currentLanguage][key] || key;
@@ -523,7 +573,7 @@ alertModalOk.addEventListener('click', () => closeAlert(true));
 alertModalCancel.addEventListener('click', () => closeAlert(false));
 alertModal.addEventListener('click', (e) => { if (e.target === alertModal) closeAlert(false); });
 
-// state reset from storage
+// reset state from storage
 function resetRuntimeState() {
     currentTheme = localStorage.getItem('theme') || 'light';
     bgMode = localStorage.getItem('bgMode') || 'theme';
@@ -532,6 +582,7 @@ function resetRuntimeState() {
     lightThemeEndTime = localStorage.getItem('lightThemeEnd') || '21:00';
     animationSpeed = parseFloat(localStorage.getItem('animationSpeed')) || 1.0;
     snapEnabled = localStorage.getItem('snapEnabled') !== 'false';
+    multiSelectEnabled = localStorage.getItem('multiSelectEnabled') === 'true';
     widgetCounter = parseInt(localStorage.getItem('widgetCounter')) || 0;
     pinCode = localStorage.getItem('pinCode') || '';
     isLocked = pinCode ? true : false;
@@ -543,7 +594,7 @@ function resetRuntimeState() {
 }
 
 function removeDynamicWidgets() {
-    const base = ['time-widget', 'date-widget', 'weather-widget', 'quote-widget', 'crypto-widget', 'connection-status-widget'];
+    const base = ['time-widget', 'date-widget', 'weather-widget', 'quote-widget', 'crypto-widget', 'currency-widget', 'connection-status-widget'];
     document.querySelectorAll('.widget').forEach(function(w) {
         if (!base.includes(w.id)) w.remove();
     });
@@ -678,6 +729,8 @@ function applyLanguage(lang) {
         const el = document.getElementById(id);
         if (el) el.placeholder = t(key);
     };
+    setText('multiSelectTitle', 'multiSelectTitle');
+    setText('multiSelectText', 'multiSelectText');
     setText('rawEditCancelBtn', 'rawEditCancel');
     setText('rawEditSaveBtn', 'rawEditApply');
     setText('settingsTitle', 'settingsTitle');
@@ -914,7 +967,9 @@ function updateWidgetStylesFromData() {
 }
 
 function saveWidgetData(key, data) {
+    if (!historySuspended) pushHistory();
     if (!widgetData[key]) widgetData[key] = {};
+
     Object.assign(widgetData[key], data);
     localStorage.setItem('widgetData', JSON.stringify(widgetData));
     updateWidgetStylesFromData();
@@ -922,6 +977,7 @@ function saveWidgetData(key, data) {
 }
 
 function resetWidgetPosition(key) {
+    pushHistory();
     const def = defaultPositions[key];
     const w = document.querySelector('[data-widget="' + key + '"]');
     if (w && def) {
@@ -942,6 +998,7 @@ function resetWidgetPosition(key) {
 }
 
 function resetWidgetStyles(key) {
+    pushHistory();
     const w = document.querySelector('[data-widget="' + key + '"]');
     if (w) {
         w.style.fontFamily = '';
@@ -973,7 +1030,69 @@ function resetWidgetStyles(key) {
     renderAllWidgets();
 }
 
+// ===== UNDO / REDO =====
+const historyStack = { undo: [], redo: [] };
+const HISTORY_LIMIT = 50;
+let historySuspended = false;
+
+function snapshotState() {
+    return JSON.stringify(widgetData);
+}
+
+function restoreState(snapshot) {
+    widgetData = JSON.parse(snapshot);
+    localStorage.setItem('widgetData', JSON.stringify(widgetData));
+    historySuspended = true;
+    removeDynamicWidgets();
+    restoreDynamicWidgets();
+    updateWidgetStylesFromData();
+    renderAllWidgets();
+    historySuspended = false;
+}
+
+function pushHistory() {
+    if (!editMode || historySuspended) return;
+    const current = snapshotState();
+    if (historyStack.undo.length && historyStack.undo[historyStack.undo.length - 1] === current) return;
+    historyStack.undo.push(current);
+    if (historyStack.undo.length > HISTORY_LIMIT) historyStack.undo.shift();
+    historyStack.redo = [];
+}
+
+function undo() {
+    if (!editMode || historyStack.undo.length === 0) return;
+    const current = snapshotState();
+    const prev = historyStack.undo.pop();
+    historyStack.redo.push(current);
+    restoreState(prev);
+}
+
+function redo() {
+    if (!editMode || historyStack.redo.length === 0) return;
+    const current = snapshotState();
+    const next = historyStack.redo.pop();
+    historyStack.undo.push(current);
+    restoreState(next);
+}
+
+document.addEventListener('keydown', function(e) {
+    if (!editMode) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (!ctrl) return;
+    const key = e.key.toLowerCase();
+    if (key === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+    } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+        e.preventDefault();
+        redo();
+    }
+});
+
 function cloneWidget(key) {
+    pushHistory();
     const original = document.querySelector('[data-widget="' + key + '"]');
     if (!original) return;
     widgetCounter++;
@@ -1008,6 +1127,7 @@ function cloneWidget(key) {
 }
 
 function deleteWidget(key) {
+    pushHistory();
     const widget = document.querySelector('[data-widget="' + key + '"]');
     if (widget) widget.remove();
     if (widgetData[key]) delete widgetData[key];
@@ -1019,8 +1139,12 @@ function deleteWidget(key) {
 function findAlignmentGuides(draggedWidget) {
     if (!snapEnabled) return { vertical: [], horizontal: [] };
     const draggedRect = draggedWidget.getBoundingClientRect();
-    const widgets = document.querySelectorAll('.widget:not(.dragging)');
-    const threshold = 15;
+    const isGroupDrag = multiSelectEnabled && selectedWidgets.size > 1 && selectedWidgets.has(draggedWidget);
+    const selector = isGroupDrag
+        ? '.widget:not(.dragging):not(.selected)'
+        : '.widget:not(.dragging)';
+    const widgets = document.querySelectorAll(selector);
+    const threshold = isGroupDrag ? 6 : 15;
     let guides = { vertical: [], horizontal: [] };
     widgets.forEach(function(w) {
         const rect = w.getBoundingClientRect();
@@ -1345,104 +1469,6 @@ function mapWeatherIcon(code) {
     if (code.startsWith('13')) return 'fa-snowflake';
     if (code.startsWith('50')) return 'fa-smog';
     return 'fa-cloud';
-}
-
-function translateWeatherCity(city) {
-    const map = {
-        'moscow': 'Москва', 'st petersburg': 'Санкт-Петербург', 'novosibirsk': 'Новосибирск',
-        'yekaterinburg': 'Екатеринбург', 'kazan': 'Казань', 'nizhny novgorod': 'Нижний Новгород',
-        'chelyabinsk': 'Челябинск', 'omsk': 'Омск', 'samara': 'Самара', 'rostov-on-don': 'Ростов-на-Дону',
-        'ufa': 'Уфа', 'krasnoyarsk': 'Красноярск', 'perm': 'Пермь', 'voronezh': 'Воронеж',
-        'volgograd': 'Волгоград', 'krasnodar': 'Краснодар', 'saratov': 'Саратов', 'tyumen': 'Тюмень',
-        'tolyatti': 'Тольятти', 'izhevsk': 'Ижевск', 'barnaul': 'Барнаул', 'ulyanovsk': 'Ульяновск',
-        'irkutsk': 'Иркутск', 'khabarovsk': 'Хабаровск', 'yaroslavl': 'Ярославль', 'vladivostok': 'Владивосток',
-        'makhachkala': 'Махачкала', 'tomsk': 'Томск', 'orenburg': 'Оренбург', 'kemerovo': 'Кемерово',
-        'novokuznetsk': 'Новокузнецк', 'ryazan': 'Рязань', 'astrakhan': 'Астрахань',
-        'naberezhnye chelny': 'Набережные Челны', 'penza': 'Пенза', 'kirov': 'Киров',
-        'lipetsk': 'Липецк', 'cheboksary': 'Чебоксары', 'kaliningrad': 'Калининград', 'tula': 'Тула',
-        'kursk': 'Курск', 'stavropol': 'Ставрополь', 'magnitogorsk': 'Магнитогорск', 'sochi': 'Сочи',
-        'ivanovo': 'Иваново', 'tver': 'Тверь', 'bryansk': 'Брянск', 'belgorod': 'Белгород',
-        'nizhny tagil': 'Нижний Тагил', 'vladimir': 'Владимир', 'arkhangelsk': 'Архангельск',
-        'smolensk': 'Смоленск', 'kamensk-uralsky': 'Каменск-Уральский', 'zaykovo': 'Зайково',
-        'new york': 'Нью-Йорк', 'los angeles': 'Лос-Анджелес', 'chicago': 'Чикаго',
-        'houston': 'Хьюстон', 'phoenix': 'Финикс', 'philadelphia': 'Филадельфия',
-        'san antonio': 'Сан-Антонио', 'san diego': 'Сан-Диего', 'dallas': 'Даллас', 'san jose': 'Сан-Хосе',
-        'austin': 'Остин', 'jacksonville': 'Джэксонвилл', 'san francisco': 'Сан-Франциско', 'columbus': 'Колумбус',
-        'fort worth': 'Форт-Уэрт', 'charlotte': 'Шарлотт', 'detroit': 'Детройт', 'el paso': 'Эль-Пасо',
-        'memphis': 'Мемфис', 'seattle': 'Сиэтл', 'denver': 'Денвер', 'washington': 'Вашингтон',
-        'boston': 'Бостон', 'nashville': 'Нэшвилл', 'baltimore': 'Балтимор', 'louisville': 'Луисвилл',
-        'portland': 'Портленд', 'las vegas': 'Лас-Вегас', 'miami': 'Майами', 'atlanta': 'Атланта',
-        'minneapolis': 'Миннеаполис', 'new orleans': 'Новый Орлеан', 'cleveland': 'Кливленд', 'tampa': 'Тампа',
-        'pittsburgh': 'Питтсбург', 'cincinnati': 'Цинциннати', 'orlando': 'Орландо', 'sacramento': 'Сакраменто',
-        'st louis': 'Сент-Луис', 'salt lake city': 'Солт-Лейк-Сити', 'honolulu': 'Гонолулу', 'anchorage': 'Анкоридж',
-        'london': 'Лондон', 'paris': 'Париж', 'berlin': 'Берлин', 'madrid': 'Мадрид', 'barcelona': 'Барселона',
-        'rome': 'Рим', 'milan': 'Милан', 'naples': 'Неаполь', 'turin': 'Турин', 'amsterdam': 'Амстердам',
-        'brussels': 'Брюссель', 'vienna': 'Вена', 'prague': 'Прага', 'warsaw': 'Варшава', 'budapest': 'Будапешт',
-        'bucharest': 'Бухарест', 'sofia': 'София', 'athens': 'Афины', 'lisbon': 'Лиссабон', 'porto': 'Порту',
-        'dublin': 'Дублин', 'copenhagen': 'Копенгаген', 'stockholm': 'Стокгольм', 'oslo': 'Осло',
-        'helsinki': 'Хельсинки', 'reykjavik': 'Рейкьявик', 'zurich': 'Цюрих', 'geneva': 'Женева',
-        'munich': 'Мюнхен', 'frankfurt': 'Франкфурт', 'hamburg': 'Гамбург', 'cologne': 'Кёльн',
-        'stuttgart': 'Штутгарт', 'dresden': 'Дрезден', 'lyon': 'Лион', 'marseille': 'Марсель',
-        'toulouse': 'Тулуза', 'nice': 'Ницца', 'edinburgh': 'Эдинбург', 'manchester': 'Манчестер',
-        'liverpool': 'Ливерпуль', 'birmingham': 'Бирмингем', 'glasgow': 'Глазго', 'kyiv': 'Киев',
-        'kiev': 'Киев', 'minsk': 'Минск', 'chisinau': 'Кишинёв', 'tbilisi': 'Тбилиси', 'yerevan': 'Ереван',
-        'baku': 'Баку', 'astana': 'Астана', 'nur sultan': 'Астана', 'almaty': 'Алматы', 'tashkent': 'Ташкент',
-        'bishkek': 'Бишкек', 'dushanbe': 'Душанбе', 'tokyo': 'Токио', 'osaka': 'Осака', 'kyoto': 'Киото',
-        'seoul': 'Сеул', 'busan': 'Пусан', 'beijing': 'Пекин', 'shanghai': 'Шанхай', 'guangzhou': 'Гуанчжоу',
-        'shenzhen': 'Шэньчжэнь', 'hong kong': 'Гонконг', 'taipei': 'Тайбэй', 'singapore': 'Сингапур',
-        'bangkok': 'Бангкок', 'hanoi': 'Ханой', 'ho chi minh city': 'Хошимин', 'kuala lumpur': 'Куала-Лумпур',
-        'jakarta': 'Джакарта', 'manila': 'Манила', 'new delhi': 'Нью-Дели', 'mumbai': 'Мумбаи', 'delhi': 'Дели',
-        'bangalore': 'Бангалор', 'kolkata': 'Калькутта', 'chennai': 'Ченнаи', 'dubai': 'Дубай',
-        'abu dhabi': 'Абу-Даби', 'doha': 'Доха', 'riyadh': 'Рияд', 'jeddah': 'Джидда', 'tehran': 'Тегеран',
-        'baghdad': 'Багдад', 'jerusalem': 'Иерусалим', 'tel aviv': 'Тель-Авив', 'istanbul': 'Стамбул',
-        'ankara': 'Анкара', 'izmir': 'Измир', 'antalya': 'Анталья', 'toronto': 'Торонто', 'vancouver': 'Ванкувер',
-        'montreal': 'Монреаль', 'ottawa': 'Оттава', 'calgary': 'Калгари', 'edmonton': 'Эдмонтон',
-        'mexico city': 'Мехико', 'guadalajara': 'Гвадалахара', 'monterrey': 'Монтеррей', 'havana': 'Гавана',
-        'panama city': 'Панама', 'bogota': 'Богота', 'medellin': 'Медельин', 'lima': 'Лима', 'quito': 'Кито',
-        'caracas': 'Каракас', 'santiago': 'Сантьяго', 'buenos aires': 'Буэнос-Айрес', 'sao paulo': 'Сан-Паулу',
-        'rio de janeiro': 'Рио-де-Жанейро', 'brasilia': 'Бразилиа', 'salvador': 'Салвадор', 'montevideo': 'Монтевидео',
-        'cairo': 'Каир', 'alexandria': 'Александрия', 'casablanca': 'Касабланка', 'marrakesh': 'Марракеш',
-        'tunis': 'Тунис', 'algiers': 'Алжир', 'lagos': 'Лагос', 'abuja': 'Абуджа', 'nairobi': 'Найроби',
-        'addis ababa': 'Аддис-Абеба', 'cape town': 'Кейптаун', 'johannesburg': 'Йоханнесбург', 'sydney': 'Сидней',
-        'melbourne': 'Мельбурн', 'brisbane': 'Брисбен', 'perth': 'Перт', 'adelaide': 'Аделаида',
-        'auckland': 'Окленд', 'wellington': 'Веллингтон', 'orel': 'Орёл', 'pskov': 'Псков',
-        'veliky novgorod': 'Великий Новгород', 'petrozavodsk': 'Петрозаводск', 'murmansk': 'Мурманск',
-        'vologda': 'Вологда', 'cherepovets': 'Череповец', 'syktyvkar': 'Сыктывкар', 'yoshkar ola': 'Йошкар-Ола',
-        'saransk': 'Саранск', 'tambov': 'Тамбов', 'kurgan': 'Курган', 'sterlitamak': 'Стерлитамак',
-        'abakan': 'Абакан', 'chita': 'Чита', 'ulan ude': 'Улан-Удэ', 'yakutsk': 'Якутск', 'magadan': 'Магадан',
-        'petropavlovsk kamchatsky': 'Петропавловск-Камчатский', 'yuzhno sakhalinsk': 'Южно-Сахалинск',
-        'komsomolsk on amur': 'Комсомольск-на-Амуре', 'blagoveshchensk': 'Благовещенск', 'biysk': 'Бийск',
-        'prokopyevsk': 'Прокопьевск', 'rybinsk': 'Рыбинск', 'balashikha': 'Балашиха', 'podolsk': 'Подольск',
-        'khimki': 'Химки', 'korolev': 'Королёв', 'mytishchi': 'Мытищи', 'lyubertsy': 'Люберцы',
-        'krasnogorsk': 'Красногорск', 'odintsovo': 'Одинцово', 'domodedovo': 'Домодедово', 'shchyolkovo': 'Щёлково',
-        'pushkino': 'Пушкино', 'noginsk': 'Ногинск', 'serpukhov': 'Серпухов', 'kolomna': 'Коломна',
-        'ramenskoye': 'Раменское', 'zheleznodorozhny': 'Железнодорожный', 'novorossiysk': 'Новороссийск',
-        'armavir': 'Армавир', 'taganrog': 'Таганрог', 'shakhty': 'Шахты', 'novocherkassk': 'Новочеркасск',
-        'volzhsky': 'Волжский', 'almetievsk': 'Альметьевск', 'nizhnekamsk': 'Нижнекамск',
-        'zelenodolsk': 'Зеленодольск', 'novocheboksarsk': 'Новочебоксарск', 'dimitrovgrad': 'Димитровград',
-        'syzran': 'Сызрань', 'novokuybyshevsk': 'Новокуйбышевск', 'chapayevsk': 'Чапаевск', 'zhigulevsk': 'Жигулёвск',
-        'kamyshin': 'Камышин', 'mikhaylovka': 'Михайловка', 'engels': 'Энгельс', 'balakovo': 'Балаково',
-        'orsk': 'Орск', 'novotroitsk': 'Новотроицк', 'buguruslan': 'Бугуруслан', 'buzuluk': 'Бузулук',
-        'nefteyugansk': 'Нефтеюганск', 'nizhnevartovsk': 'Нижневартовск', 'surgut': 'Сургут', 'noyabrsk': 'Ноябрьск',
-        'novy urengoy': 'Новый Уренгой', 'salekhard': 'Салехард', 'berdsk': 'Бердск', 'isikitim': 'Искитим',
-        'krasnoobsk': 'Краснообск', 'seversk': 'Северск', 'achinsk': 'Ачинск', 'kansk': 'Канск',
-        'zheleznogorsk': 'Железногорск', 'norilsk': 'Норильск', 'dudinka': 'Дудинка', 'kyzyl': 'Кызыл',
-        'gorno altaysk': 'Горно-Алтайск'
-    };
-    return map[city.toLowerCase()] || city;
-}
-
-function translateWeatherDescription(desc) {
-    const map = {
-        'clear sky': 'ясно', 'few clouds': 'малооблачно', 'scattered clouds': 'рассеянные облака',
-        'broken clouds': 'облачно с прояснениями', 'overcast clouds': 'пасмурно',
-        'light rain': 'небольшой дождь', 'moderate rain': 'умеренный дождь', 'heavy rain': 'сильный дождь',
-        'shower rain': 'ливень', 'rain': 'дождь', 'light snow': 'небольшой снег',
-        'moderate snow': 'умеренный снег', 'heavy snow': 'сильный снег', 'snow': 'снег',
-        'thunderstorm': 'гроза', 'mist': 'туман', 'fog': 'туман', 'smoke': 'смог',
-        'haze': 'дымка', 'dust': 'пыль', 'sand': 'песок', 'ash': 'пепел', 'squall': 'шквал', 'tornado': 'торнадо'
-    };
-    return map[desc] || desc;
 }
 
 function convertTemp(temp, fromUnits, toUnits) {
@@ -1865,6 +1891,112 @@ function logWS(type, data) {
     }
 }
 
+function deepGet(obj, path) {
+    if (!obj) return undefined;
+    const keys = Array.isArray(path) ? path : String(path).split('.');
+    let cur = obj;
+    for (let i = 0; i < keys.length; i++) {
+        if (cur == null) return undefined;
+        cur = cur[keys[i]];
+    }
+    return cur;
+}
+
+function deepFind(obj, candidates) {
+    if (obj == null) return undefined;
+    for (let i = 0; i < candidates.length; i++) {
+        const v = deepGet(obj, candidates[i]);
+        if (v !== undefined && v !== null) return v;
+    }
+    return undefined;
+}
+
+function normalizeCrypto(data) {
+    const src = parseMaybeJSON(data);
+    if (!src) return null;
+    const out = {};
+    if (src.BTC || src.ETH || src.bitcoin || src.ethereum) {
+        Object.keys(src).forEach(function(k) {
+            const upper = k.toUpperCase();
+            const item = src[k];
+            if (!item || typeof item !== 'object') return;
+            const usd = item.usd !== undefined ? item.usd
+                      : item.usdt !== undefined ? item.usdt
+                      : item.USDT !== undefined ? item.USDT
+                      : item.price !== undefined ? item.price
+                      : undefined;
+            out[upper === 'BITCOIN' ? 'BTC' : upper === 'ETHEREUM' ? 'ETH' : upper] = { usd: usd };
+        });
+    } else {
+        ['BTC', 'ETH'].forEach(function(code) {
+            const v = deepGet(src, code);
+            if (v && typeof v === 'object') {
+                const usd = v.usd !== undefined ? v.usd : v.usdt;
+                if (usd !== undefined) out[code] = { usd: usd };
+            } else if (typeof v === 'number') {
+                out[code] = { usd: v };
+            }
+        });
+    }
+    return out;
+}
+
+function normalizeCurrency(data) {
+    const src = parseMaybeJSON(data);
+    if (!src) return null;
+    const currencies = src.currencies || src.rates || src.currencies_rates || src;
+    if (!currencies || typeof currencies !== 'object') return null;
+    const out = { currencies: {} };
+    out.date = src.date || src.timestamp || null;
+    out.timestamp = src.timestamp || src.date || null;
+    Object.keys(currencies).forEach(function(code) {
+        const item = currencies[code];
+        if (!item || typeof item !== 'object') {
+            if (typeof item === 'number') {
+                out.currencies[code] = { char_code: code, nominal: 1, value: item, name: code };
+            }
+            return;
+        }
+        const value = item.value !== undefined ? item.value
+                    : item.rate !== undefined ? item.rate
+                    : item.rub !== undefined ? item.rub
+                    : undefined;
+        if (value === undefined) return;
+        out.currencies[code] = Object.assign({}, item, {
+            char_code: item.char_code || code,
+            nominal: item.nominal !== undefined ? item.nominal : 1,
+            value: value
+        });
+    });
+    return out;
+}
+
+function normalizeWeathers(data) {
+    const src = parseMaybeJSON(data);
+    if (!src) return null;
+    if (src.weathers) return normalizeWeathers(src.weathers);
+    const out = {};
+    const keys = Object.keys(src);
+    if (keys.length === 0) return out;
+    if (typeof src.temperature === 'number' || typeof src.temp === 'number') {
+        const loc = src.location || 'default';
+        out[loc] = Object.assign({}, src, {
+            location: loc,
+            temperature: src.temperature !== undefined ? src.temperature : src.temp,
+            feels_like: src.feels_like !== undefined ? src.feels_like : src.temperature
+        });
+        return out;
+    }
+    keys.forEach(function(k) {
+        const item = src[k];
+        if (!item || typeof item !== 'object') return;
+        if (item.temperature === undefined && item.temp !== undefined) item.temperature = item.temp;
+        if (item.feels_like === undefined && item.feelsLike !== undefined) item.feels_like = item.feelsLike;
+        out[k] = item;
+    });
+    return out;
+}
+
 function handleWSMessage(message) {
     message = parseMaybeJSON(message);
     if (!message) return;
@@ -1880,15 +2012,15 @@ function handleWSMessage(message) {
                 remoteConfig.preset = remoteControlEnabled ? (initialData.remote.preset || null) : null;
             }
             if (initialData.weathers) {
-                weatherDataFromServer = initialData.weathers;
+                weatherDataFromServer = normalizeWeathers(initialData.weathers);
                 updateWeatherWidgets(weatherDataFromServer);
             }
             if (initialData.crypto) {
-                cryptoDataFromServer = initialData.crypto;
+                cryptoDataFromServer = normalizeCrypto(initialData.crypto);
                 updateCryptoWidgets(cryptoDataFromServer);
             }
             if (initialData.currency) {
-                currencyDataFromServer = initialData.currency;
+                currencyDataFromServer = normalizeCurrency(initialData.currency);
                 updateCurrencyWidgets(currencyDataFromServer);
             }
             if (initialData.connection) {
@@ -1913,15 +2045,15 @@ function handleWSMessage(message) {
             break;
         }
         case 'weathers':
-            weatherDataFromServer = parseMaybeJSON(message.data);
+            weatherDataFromServer = normalizeWeathers(message.data);
             if (weatherDataFromServer) updateWeatherWidgets(weatherDataFromServer);
             break;
         case 'crypto':
-            cryptoDataFromServer = parseMaybeJSON(message.data);
+            cryptoDataFromServer = normalizeCrypto(message.data);
             updateCryptoWidgets(cryptoDataFromServer);
             break;
         case 'currency':
-            currencyDataFromServer = parseMaybeJSON(message.data);
+            currencyDataFromServer = normalizeCurrency(message.data);
             updateCurrencyWidgets(currencyDataFromServer);
             break;
         case 'connection': {
@@ -2050,9 +2182,67 @@ function renderAllWidgets() {
     });
 }
 
+function clearSelection() {
+    selectedWidgets.forEach(function(w) { w.classList.remove('selected'); });
+    selectedWidgets.clear();
+    if (selectionBox) { selectionBox.remove(); selectionBox = null; }
+}
+
+function toggleSelected(widget) {
+    if (selectedWidgets.has(widget)) {
+        widget.classList.remove('selected');
+        selectedWidgets.delete(widget);
+    } else {
+        widget.classList.add('selected');
+        selectedWidgets.add(widget);
+    }
+}
+
+function deleteSelected() {
+    if (selectedWidgets.size === 0) return;
+    pushHistory();
+    selectedWidgets.forEach(function(w) {
+        const key = w.dataset.widget;
+        if (key) delete widgetData[key];
+        w.remove();
+    });
+    selectedWidgets.clear();
+    localStorage.setItem('widgetData', JSON.stringify(widgetData));
+    hideGuides();
+    contextMenu.classList.remove('active');
+}
+
+function moveSelected(dx, dy) {
+    if (selectedWidgets.size === 0) return;
+    selectedWidgets.forEach(function(w) {
+        const left = parseFloat(w.style.left) || w.getBoundingClientRect().left;
+        const top = parseFloat(w.style.top) || w.getBoundingClientRect().top;
+        w.style.left = (left + dx) + 'px';
+        w.style.top = (top + dy) + 'px';
+        w.style.right = 'auto';
+        w.style.bottom = 'auto';
+        w.style.transform = 'none';
+        const key = w.dataset.widget;
+        if (key) {
+            if (!widgetData[key]) widgetData[key] = {};
+            widgetData[key].left = w.style.left;
+            widgetData[key].top = w.style.top;
+            widgetData[key].right = 'auto';
+            widgetData[key].bottom = 'auto';
+            widgetData[key].transform = 'none';
+        }
+    });
+    localStorage.setItem('widgetData', JSON.stringify(widgetData));
+}
+
 // drag & drop
 let dragTarget = null, dragOffsetX = 0, dragOffsetY = 0, isDragging = false;
 let raf = null;
+let multiSelectEnabled = localStorage.getItem('multiSelectEnabled') === 'true';
+let selectedWidgets = new Set();
+let selectionBox = null;
+let selectionStart = null;
+let isBoxSelecting = false;
 
 function endDrag() {
     if (!dragTarget) return;
@@ -2062,13 +2252,74 @@ function endDrag() {
     dragTarget = null;
     isDragging = false;
     if (raf) { cancelAnimationFrame(raf); raf = null; }
+    if (multiSelectEnabled) clearSelection();
+}
+
+function showMultiContextMenu(x, y) {
+    const menu = contextMenu;
+    menu.innerHTML = '';
+
+    const title = document.createElement('div');
+    title.style.cssText = 'padding:8px 12px;font-weight:bold;';
+    title.textContent = 'Выбрано: ' + selectedWidgets.size;
+    menu.appendChild(title);
+
+    const d1 = document.createElement('div');
+    d1.className = 'context-menu-divider';
+    menu.appendChild(d1);
+
+    const del = document.createElement('div');
+    del.className = 'context-menu-item';
+    del.innerHTML = '<i class="fas fa-trash" style="color:#e74c3c;"></i> ' + t('delete');
+    del.onclick = function() { deleteSelected(); menu.classList.remove('active'); };
+    menu.appendChild(del);
+
+    const clr = document.createElement('div');
+    clr.className = 'context-menu-item';
+    clr.innerHTML = '<i class="fas fa-times"></i> Снять выделение';
+    clr.onclick = function() { clearSelection(); menu.classList.remove('active'); };
+    menu.appendChild(clr);
+
+    menu.classList.add('active');
+    const r = menu.getBoundingClientRect();
+    menu.style.left = Math.max(10, Math.min(x, window.innerWidth - r.width - 10)) + 'px';
+    menu.style.top = Math.max(10, Math.min(y, window.innerHeight - r.height - 10)) + 'px';
 }
 
 document.addEventListener('pointerdown', function(e) {
     if (!editMode || (remoteConfig.forceHideSettings && remoteControlEnabled)) return;
+
     const widget = e.target.closest('.widget');
+
+    if (e.button === 0 && !widget && multiSelectEnabled) {
+        isBoxSelecting = true;
+        selectionStart = { x: e.clientX, y: e.clientY };
+        clearSelection();
+        selectionBox = document.createElement('div');
+        selectionBox.className = 'selection-box';
+        document.body.appendChild(selectionBox);
+        e.preventDefault();
+        return;
+    }
+
     if (!widget) return;
+
     if (e.button === 0) {
+        if (multiSelectEnabled) {
+            if (e.shiftKey) {
+                toggleSelected(widget);
+                e.preventDefault();
+                return;
+            }
+            if (selectedWidgets.size > 0 && !selectedWidgets.has(widget)) {
+                clearSelection();
+            }
+            if (!selectedWidgets.has(widget)) {
+                widget.classList.add('selected');
+                selectedWidgets.add(widget);
+            }
+        }
+        pushHistory();
         e.preventDefault();
         dragTarget = widget;
         isDragging = false;
@@ -2079,11 +2330,27 @@ document.addEventListener('pointerdown', function(e) {
         widget.setPointerCapture(e.pointerId);
     } else if (e.button === 2) {
         e.preventDefault();
-        showContextMenu(e.clientX, e.clientY, widget);
+        if (selectedWidgets.size > 1 && selectedWidgets.has(widget)) {
+            showMultiContextMenu(e.clientX, e.clientY);
+        } else {
+            showContextMenu(e.clientX, e.clientY, widget);
+        }
     }
 });
 
 document.addEventListener('pointermove', function(e) {
+    if (isBoxSelecting && selectionBox && selectionStart) {
+        const x = Math.min(e.clientX, selectionStart.x);
+        const y = Math.min(e.clientY, selectionStart.y);
+        const w = Math.abs(e.clientX - selectionStart.x);
+        const h = Math.abs(e.clientY - selectionStart.y);
+        selectionBox.style.left = x + 'px';
+        selectionBox.style.top = y + 'px';
+        selectionBox.style.width = w + 'px';
+        selectionBox.style.height = h + 'px';
+        return;
+    }
+
     if (!dragTarget) return;
     if (raf) return;
     const dx = e.clientX - dragOffsetX, dy = e.clientY - dragOffsetY;
@@ -2092,16 +2359,55 @@ document.addEventListener('pointermove', function(e) {
         if (!dragTarget) return;
         if (Math.abs(dx - parseFloat(dragTarget.style.left || 0)) > 3 || Math.abs(dy - parseFloat(dragTarget.style.top || 0)) > 3) isDragging = true;
         if (!isDragging) return;
+
+        const groupDrag = multiSelectEnabled && selectedWidgets.size > 1 && selectedWidgets.has(dragTarget);
+
+        const prevLeft = parseFloat(dragTarget.style.left) || 0;
+        const prevTop = parseFloat(dragTarget.style.top) || 0;
+
         dragTarget.style.left = dx + 'px';
         dragTarget.style.top = dy + 'px';
         dragTarget.style.bottom = 'auto';
         dragTarget.style.right = 'auto';
         dragTarget.style.transform = 'none';
+
+        let snappedLeft = dx;
+        let snappedTop = dy;
+
         if (snapEnabled) {
             const guides = findAlignmentGuides(dragTarget);
             showGuides(guides);
-            if (guides.vertical.length || guides.horizontal.length) snapToGuides(dragTarget, guides);
+            if (guides.vertical.length || guides.horizontal.length) {
+                snapToGuides(dragTarget, guides);
+                snappedLeft = parseFloat(dragTarget.style.left) || dx;
+                snappedTop = parseFloat(dragTarget.style.top) || dy;
+            }
         }
+
+        if (groupDrag) {
+            const actualDx = snappedLeft - prevLeft;
+            const actualDy = snappedTop - prevTop;
+            selectedWidgets.forEach(function(w) {
+                if (w === dragTarget) return;
+                const l = parseFloat(w.style.left) || 0;
+                const t = parseFloat(w.style.top) || 0;
+                w.style.left = (l + actualDx) + 'px';
+                w.style.top = (t + actualDy) + 'px';
+                w.style.right = 'auto';
+                w.style.bottom = 'auto';
+                w.style.transform = 'none';
+                const k = w.dataset.widget;
+                if (k) {
+                    if (!widgetData[k]) widgetData[k] = {};
+                    widgetData[k].left = w.style.left;
+                    widgetData[k].top = w.style.top;
+                    widgetData[k].right = 'auto';
+                    widgetData[k].bottom = 'auto';
+                    widgetData[k].transform = 'none';
+                }
+            });
+        }
+
         const key = dragTarget.dataset.widget;
         if (!widgetData[key]) widgetData[key] = {};
         widgetData[key].left = dragTarget.style.left;
@@ -2112,8 +2418,32 @@ document.addEventListener('pointermove', function(e) {
     });
 });
 
-document.addEventListener('pointerup', endDrag);
-document.addEventListener('pointercancel', endDrag);
+document.addEventListener('pointerup', function(e) {
+    if (isBoxSelecting && selectionBox) {
+        const boxRect = selectionBox.getBoundingClientRect();
+        document.querySelectorAll('.widget').forEach(function(w) {
+            const r = w.getBoundingClientRect();
+            const intersect = !(r.right < boxRect.left || r.left > boxRect.right || r.bottom < boxRect.top || r.top > boxRect.bottom);
+            if (intersect) {
+                w.classList.add('selected');
+                selectedWidgets.add(w);
+            }
+        });
+        selectionBox.remove();
+        selectionBox = null;
+        selectionStart = null;
+        isBoxSelecting = false;
+        return;
+    }
+    endDrag();
+});
+
+document.addEventListener('pointercancel', function() {
+    if (selectionBox) { selectionBox.remove(); selectionBox = null; }
+    selectionStart = null;
+    isBoxSelecting = false;
+    endDrag();
+});
 
 // context menu
 function showContextMenu(x, y, widget) {
@@ -2857,6 +3187,7 @@ function applyPreset(preset) {
 
     const selected = presets[preset];
     if (!selected) return;
+    pushHistory();
 
     function getWidgetType(k) {
         if (k === 'time' || k.startsWith('clock-')) return 'time';
@@ -2943,6 +3274,7 @@ function exportSettings() {
         customImages: JSON.parse(localStorage.getItem('customImages') || '{}'),
         animationSpeed: animationSpeed,
         snapEnabled: snapEnabled,
+        multiSelectEnabled: multiSelectEnabled,
         widgetCounter: widgetCounter,
         disableSystemContextMenu: disableSystemContextMenu,
         hideButtons: hideButtons,
@@ -2970,6 +3302,7 @@ function applyImportedSettings(s) {
     if (s.customImages) { localStorage.setItem('customImages', JSON.stringify(s.customImages)); }
     if (s.animationSpeed !== undefined) setAnimationSpeed(s.animationSpeed);
     if (s.snapEnabled !== undefined) { snapEnabled = s.snapEnabled; localStorage.setItem('snapEnabled', snapEnabled); snapToggle.checked = snapEnabled; }
+    if (s.multiSelectEnabled !== undefined) { multiSelectEnabled = !!s.multiSelectEnabled; localStorage.setItem('multiSelectEnabled', multiSelectEnabled); multiSelectToggle.checked = multiSelectEnabled; }
     if (s.widgetCounter) { widgetCounter = s.widgetCounter; localStorage.setItem('widgetCounter', widgetCounter); }
     if (s.disableSystemContextMenu !== undefined) { disableSystemContextMenu = s.disableSystemContextMenu; localStorage.setItem('disableSystemContextMenu', disableSystemContextMenu); disableContextMenuToggle.checked = disableSystemContextMenu; }
     if (s.hideButtons !== undefined) { hideButtons = s.hideButtons; localStorage.setItem('hideButtons', hideButtons); hideButtonsToggle.checked = hideButtons; }
@@ -3137,6 +3470,13 @@ themeToggleBtn.addEventListener('click', function() {
 animationSlider.addEventListener('input', function(e) { setAnimationSpeed(parseFloat(e.target.value)); });
 animationNumber.addEventListener('change', function(e) { setAnimationSpeed(parseFloat(e.target.value)); });
 snapToggle.addEventListener('change', function(e) { snapEnabled = e.target.checked; localStorage.setItem('snapEnabled', snapEnabled); });
+const multiSelectToggle = document.getElementById('multiSelectToggle');
+
+multiSelectToggle.addEventListener('change', function(e) {
+    multiSelectEnabled = e.target.checked;
+    localStorage.setItem('multiSelectEnabled', multiSelectEnabled);
+    if (!multiSelectEnabled) clearSelection();
+});
 disableContextMenuToggle.addEventListener('change', function(e) { disableSystemContextMenu = e.target.checked; localStorage.setItem('disableSystemContextMenu', disableSystemContextMenu); });
 hideButtonsToggle.addEventListener('change', function(e) { hideButtons = e.target.checked; localStorage.setItem('hideButtons', hideButtons); updateButtonsVisibility(); });
 
@@ -3367,7 +3707,7 @@ saveCustomValueBtn.addEventListener('click', function() {
     customValueInput.value = '';
 });
 
-// escape closes modals
+// keyboard shortcuts
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
         document.querySelectorAll('.modal-overlay.active, .input-modal.active').forEach(m => {
@@ -3375,6 +3715,36 @@ document.addEventListener('keydown', function(e) {
         });
         contextMenu.classList.remove('active');
         if (alertResolve) closeAlert(false);
+        return;
+    }
+    if (!editMode) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+
+    if ((e.key === 'Delete' || e.key === 'Backspace') && selectedWidgets.size > 0) {
+        e.preventDefault();
+        deleteSelected();
+        return;
+    }
+    if (e.key === 'Escape' && selectedWidgets.size > 0) {
+        clearSelection();
+        return;
+    }
+    const step = e.shiftKey ? 10 : 1;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); moveSelected(-step, 0); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); moveSelected(step, 0); return; }
+    if (e.key === 'ArrowUp') { e.preventDefault(); moveSelected(0, -step); return; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); moveSelected(0, step); return; }
+
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (!ctrl) return;
+    const key = e.key.toLowerCase();
+    if (key === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+    } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+        e.preventDefault();
+        redo();
     }
 });
 
@@ -3464,7 +3834,7 @@ function updateButtonsVisibility() {
 
 function enableEditMode(enable) {
     editMode = enable;
-    if (!enable) { hideGuides(); contextMenu.classList.remove('active'); }
+    if (!enable) { hideGuides(); contextMenu.classList.remove('active'); clearSelection(); }
     document.querySelectorAll('.widget').forEach(function(w) {
         const isIframe = w.dataset.widget.startsWith('iframe-site-');
         w.classList.toggle('edit-mode', editMode);
@@ -3548,7 +3918,6 @@ async function loadDefaultSettingsIfEmpty() {
     }
 }
 
-// init
 async function init() {
     await loadDefaultSettingsIfEmpty();
     setAnimationSpeed(animationSpeed);
@@ -3566,6 +3935,7 @@ async function init() {
     renderStaticThumbs();
     loadBackground();
     snapToggle.checked = snapEnabled;
+    multiSelectToggle.checked = multiSelectEnabled;
     disableContextMenuToggle.checked = disableSystemContextMenu;
     hideButtonsToggle.checked = hideButtons;
     remoteControlToggle.checked = remoteControlEnabled;
