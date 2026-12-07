@@ -1670,7 +1670,7 @@ function getShortCryptoName(fullName) {
     return names[fullName] || fullName.toUpperCase();
 }
 
-// locations (no longer shown in settings, but kept for context menu use)
+// locations (display only)
 function renderLocationsList() {
     const list = document.getElementById('locationsList');
     if (!list) return;
@@ -1695,24 +1695,7 @@ function renderLocationsList() {
             '</span>' +
             '<span class="location-units">' + (loc.units || 'metric') + '</span>' +
             '<span class="location-refresh">' + (loc.refresh_rate || 60) + 's</span>';
-        const actions = document.createElement('div');
-        actions.className = 'location-actions';
-        const del = document.createElement('button');
-        del.className = 'location-action-btn delete';
-        del.textContent = t('delete');
-        del.onclick = async function() {
-            if (remoteConfig.forceHideSettings && remoteControlEnabled) return;
-            const ok = await showConfirm(
-                t('deleteLocationConfirm') + ' "' + loc.name + '"?',
-                { type: 'danger' }
-            );
-            if (ok) {
-                sendWSMessage({ type: 'remove_location', data: { location: loc.name } });
-            }
-        };
-        actions.appendChild(del);
         item.appendChild(info);
-        item.appendChild(actions);
         list.appendChild(item);
     });
 }
