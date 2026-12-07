@@ -3853,6 +3853,7 @@ function enableEditMode(enable) {
 
 // websocket connect
 function connectWebSocket() {
+    if (location.hostname.endsWith('github.io')) return;
     if (ws && ws.readyState === WebSocket.OPEN) return;
     const protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
     const wsUrl = protocol + window.location.host + '/ws';
