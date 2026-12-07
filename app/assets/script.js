@@ -3903,17 +3903,17 @@ async function loadDefaultSettingsIfEmpty() {
     
     if (!hasWidgetData && !hasTheme && !hasAnyWidget) {
         try {
-            console.log('[init] localStorage пуст, загружаю /settings.json...');
-            const response = await fetch('/settings.json');
+            console.log('[init] localStorage пуст, загружаю settings.json...');
+            const response = await fetch('settings.json');
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const defaults = await response.json();
             
             applyImportedSettings(defaults);
             
             resetRuntimeState();
-            console.log('[init] Настройки из /settings.json успешно применены');
+            console.log('[init] Настройки из settings.json успешно применены');
         } catch (err) {
-            console.warn('[init] Не удалось загрузить /settings.json:', err.message);
+            console.warn('[init] Не удалось загрузить settings.json:', err.message);
         }
     }
 }
