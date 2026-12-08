@@ -26,8 +26,6 @@ import (
 )
 
 const (
-	AppVersion = "2.4.0"
-
 	WSSendBufferSize  = 256
 	WSReadBufferSize  = 4096
 	WSWriteBufferSize = 4096
@@ -299,7 +297,6 @@ func main() {
 	}
 
 	app.setupLogging()
-	app.logger.Printf("Starting HTTP Server v%s", AppVersion)
 
 	os.MkdirAll(app.configDir, 0700)
 	app.loadConfig()
@@ -1943,7 +1940,6 @@ func (app *App) handleHealth(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, http.StatusOK, map[string]interface{}{
 		"status":  "ok",
-		"version": AppVersion,
 		"uptime":  time.Since(app.startTime).String(),
 		"providers": map[string]string{
 			"weather":  app.config.Weather.Provider.Type,
@@ -2034,7 +2030,6 @@ func (app *App) handleConfigAPI(w http.ResponseWriter, r *http.Request) {
 			"force_hide_settings": app.config.Remote.ForceHideSettings,
 			"force_theme":         app.config.Remote.ForceTheme,
 		},
-		"version": AppVersion,
 	})
 }
 
@@ -2159,10 +2154,6 @@ func (app *App) sendInitialData(client *WSClient) {
 		Weathers   map[string]WeatherData `json:"weathers,omitempty"`
 		Crypto     CryptoData             `json:"crypto,omitempty"`
 		Currency   *CurrencyData          `json:"currency,omitempty"`
-		Connection struct {
-			Status  string `json:"status"`
-			Version string `json:"version"`
-		} `json:"connection"`
 		Theme  themePayload  `json:"theme"`
 		Remote remotePayload `json:"remote"`
 	}{}
@@ -2185,9 +2176,6 @@ func (app *App) sendInitialData(client *WSClient) {
 		initialData.Currency = app.currencyData
 		app.currencyMu.RUnlock()
 	}
-
-	initialData.Connection.Status = "connected"
-	initialData.Connection.Version = AppVersion
 
 	app.themeMu.RLock()
 	initialData.Theme.Theme = app.currentTheme
