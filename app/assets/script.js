@@ -58,6 +58,15 @@ const translations = {
         customValueTitle: 'Добавить кастомное значение',
         customKeyPlaceholder: 'Ключ (например: Температура)',
         customValuePlaceholder: 'Значение (например: 25°C)',
+        multiSelectCount: 'Выбрано: ',
+        clearSelection: 'Снять выделение',
+        defaultKey: 'Ключ',
+        defaultValue: 'Значение',
+        defaultConnectionStatus: 'Отключено',
+        noSavedBackgrounds: 'Нет сохранённых фонов',
+        initLocalStorageEmpty: '[init] localStorage пуст, загружаю settings.json...',
+        initSettingsApplied: '[init] Настройки из settings.json успешно применены',
+        initSettingsFailed: '[init] Не удалось загрузить settings.json:',
         cancel: 'Отмена',
         save: 'Сохранить',
         unlock: 'Разблокировать',
@@ -142,6 +151,7 @@ const translations = {
         imageSaveFailed: 'Не удалось сохранить изображение (лимит localStorage)',
         importError: 'Ошибка импорта',
         deleteLocationConfirm: 'Удалить локацию',
+        currencyPerNominal: 'за',
         widgetNames: {
             clock: 'Часы',
             calendar: 'Календарь',
@@ -213,6 +223,15 @@ const translations = {
         customValueTitle: 'Add custom value',
         customKeyPlaceholder: 'Key (e.g., Temperature)',
         customValuePlaceholder: 'Value (e.g., 25°C)',
+        multiSelectCount: 'Selected: ',
+        clearSelection: 'Clear selection',
+        defaultKey: 'Key',
+        defaultValue: 'Value',
+        defaultConnectionStatus: 'Disconnected',
+        noSavedBackgrounds: 'No saved backgrounds',
+        initLocalStorageEmpty: '[init] localStorage is empty, loading settings.json...',
+        initSettingsApplied: '[init] Settings from settings.json applied successfully',
+        initSettingsFailed: '[init] Failed to load settings.json:',
         cancel: 'Cancel',
         save: 'Save',
         unlock: 'Unlock',
@@ -296,6 +315,7 @@ const translations = {
         imageSaveFailed: 'Failed to save image (localStorage limit)',
         importError: 'Import error',
         deleteLocationConfirm: 'Delete location',
+        currencyPerNominal: 'per',
         widgetNames: {
             clock: 'Clock',
             calendar: 'Calendar',
@@ -416,6 +436,7 @@ let lightThemeEndTime = localStorage.getItem('lightThemeEnd') || '21:00';
 let activeWidgetForMenu = null;
 let animationSpeed = parseFloat(localStorage.getItem('animationSpeed')) || 1.0;
 let snapEnabled = localStorage.getItem('snapEnabled') !== 'false';
+let multiSelectEnabled = localStorage.getItem('multiSelectEnabled') !== 'false';
 let widgetCounter = parseInt(localStorage.getItem('widgetCounter')) || 0;
 let pinCode = localStorage.getItem('pinCode') || '';
 let isLocked = pinCode ? true : false;
@@ -582,7 +603,7 @@ function resetRuntimeState() {
     lightThemeEndTime = localStorage.getItem('lightThemeEnd') || '21:00';
     animationSpeed = parseFloat(localStorage.getItem('animationSpeed')) || 1.0;
     snapEnabled = localStorage.getItem('snapEnabled') !== 'false';
-    multiSelectEnabled = localStorage.getItem('multiSelectEnabled') === 'true';
+    multiSelectEnabled = localStorage.getItem('multiSelectEnabled') !== 'false';
     widgetCounter = parseInt(localStorage.getItem('widgetCounter')) || 0;
     pinCode = localStorage.getItem('pinCode') || '';
     isLocked = pinCode ? true : false;
@@ -1641,7 +1662,7 @@ function updateCurrencyWidgets(currencyData) {
         const info = currencies[code];
         if (index > 0) html += '<br>';
         if (info.nominal > 1) {
-            html += '<span style="font-weight: bold;">' + code + ':</span> ' + info.value.toFixed(4) + ' ₽ (за ' + info.nominal + ')';
+            html += '<span style="font-weight: bold;">' + code + ':</span> ' + info.value.toFixed(4) + ' ₽ (' + t('currencyPerNominal') + ' ' + info.nominal + ')';
         } else {
             html += '<span style="font-weight: bold;">' + code + ':</span> ' + info.value.toFixed(4) + ' ₽';
         }
@@ -2105,8 +2126,8 @@ function initializeWidgetFunctionality(widget, key) {
             renderHtmlTemplate(widget, key, widgetData[key].htmlTemplate);
             return;
         }
-        const ck = widgetData[key] && widgetData[key].customKey ? widgetData[key].customKey : 'Ключ';
-        const cv = widgetData[key] && widgetData[key].customValue ? widgetData[key].customValue : 'Значение';
+        const ck = widgetData[key] && widgetData[key].customKey ? widgetData[key].customKey : t('defaultKey');
+        const cv = widgetData[key] && widgetData[key].customValue ? widgetData[key].customValue : t('defaultValue');
         widget.textContent = ck + ': ' + cv;
     } else if (key.startsWith('iframe-site-')) {
         widget.innerHTML = '';
@@ -2221,7 +2242,6 @@ function moveSelected(dx, dy) {
 // drag & drop
 let dragTarget = null, dragOffsetX = 0, dragOffsetY = 0, isDragging = false;
 let raf = null;
-let multiSelectEnabled = localStorage.getItem('multiSelectEnabled') === 'true';
 let selectedWidgets = new Set();
 let selectionBox = null;
 let selectionStart = null;
@@ -2244,7 +2264,7 @@ function showMultiContextMenu(x, y) {
 
     const title = document.createElement('div');
     title.style.cssText = 'padding:8px 12px;font-weight:bold;';
-    title.textContent = 'Выбрано: ' + selectedWidgets.size;
+    title.textContent = t('multiSelectCount') + selectedWidgets.size;
     menu.appendChild(title);
 
     const d1 = document.createElement('div');
@@ -2259,7 +2279,7 @@ function showMultiContextMenu(x, y) {
 
     const clr = document.createElement('div');
     clr.className = 'context-menu-item';
-    clr.innerHTML = '<i class="fas fa-times"></i> Снять выделение';
+    clr.innerHTML = '<i class="fas fa-times"></i> ' + t('clearSelection');
     clr.onclick = function() { clearSelection(); menu.classList.remove('active'); };
     menu.appendChild(clr);
 
@@ -2468,7 +2488,7 @@ function buildContextMenu(x, y, widget) {
     const resetBg = document.createElement('div');
     resetBg.className = 'context-menu-item';
     resetBg.style.cssText = 'display:flex !important;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;color:#fff;font-size:0.95rem;background:transparent;';
-    resetBg.innerHTML = '<i class="fas fa-fill-drip" style="width:20px;text-align:center;"></i> ' + (t('resetBg') || 'Сбросить фон');
+    resetBg.innerHTML = '<i class="fas fa-fill-drip" style="width:20px;text-align:center;"></i> ' + t('resetBg');
     resetBg.onclick = function() {
         if (!widgetData[key]) widgetData[key] = {};
         delete widgetData[key].backgroundColor;
@@ -3085,12 +3105,12 @@ function addNewWidget(widgetType) {
         widgetData[key].height = '200px';
     }
     if (widgetType.type === 'custom-value') {
-        widgetData[key].customKey = 'Ключ';
-        widgetData[key].customValue = 'Значение';
-        widget.textContent = 'Ключ: Значение';
+        widgetData[key].customKey = t('defaultKey');
+        widgetData[key].customValue = t('defaultValue');
+        widget.textContent = t('defaultKey') + ': ' + t('defaultValue');
     }
     if (widgetType.type === 'connection-status') {
-        widget.textContent = 'Отключено';
+        widget.textContent = t('defaultConnectionStatus');
         updateConnectionWidgets(wsConnected);
     }
     localStorage.setItem('widgetData', JSON.stringify(widgetData));
@@ -3290,8 +3310,7 @@ function applyImportedSettings(s) {
     if (s.customImages) { localStorage.setItem('customImages', JSON.stringify(s.customImages)); }
     if (s.animationSpeed !== undefined) setAnimationSpeed(s.animationSpeed);
     if (s.snapEnabled !== undefined) { snapEnabled = s.snapEnabled; localStorage.setItem('snapEnabled', snapEnabled); snapToggle.checked = snapEnabled; }
-    if (s.multiSelectEnabled !== undefined) { multiSelectEnabled = !!s.multiSelectEnabled; localStorage.setItem('multiSelectEnabled', multiSelectEnabled); multiSelectToggle.checked = multiSelectEnabled; }
-    if (s.widgetCounter) { widgetCounter = s.widgetCounter; localStorage.setItem('widgetCounter', widgetCounter); }
+    if (s.multiSelectEnabled !== undefined) { multiSelectEnabled = s.multiSelectEnabled !== false; localStorage.setItem('multiSelectEnabled', multiSelectEnabled); multiSelectToggle.checked = multiSelectEnabled; }    if (s.widgetCounter) { widgetCounter = s.widgetCounter; localStorage.setItem('widgetCounter', widgetCounter); }
     if (s.disableSystemContextMenu !== undefined) { disableSystemContextMenu = s.disableSystemContextMenu; localStorage.setItem('disableSystemContextMenu', disableSystemContextMenu); disableContextMenuToggle.checked = disableSystemContextMenu; }
     if (s.hideButtons !== undefined) { hideButtons = s.hideButtons; localStorage.setItem('hideButtons', hideButtons); hideButtonsToggle.checked = hideButtons; }
     if (s.remoteControlEnabled !== undefined) { remoteControlEnabled = !!s.remoteControlEnabled; localStorage.setItem('remoteControlEnabled', remoteControlEnabled); remoteControlToggle.checked = remoteControlEnabled; }
@@ -3347,7 +3366,7 @@ function renderStaticThumbs() {
     if (ids.length === 0) {
         const empty = document.createElement('div');
         empty.style.cssText = 'opacity:0.5;font-size:0.85rem;padding:8px;';
-        empty.textContent = currentLanguage === 'ru' ? 'Нет сохранённых фонов' : 'No saved backgrounds';
+        empty.textContent = t('noSavedBackgrounds');
         staticThumbs.appendChild(empty);
         return;
     }
@@ -3892,7 +3911,7 @@ async function loadDefaultSettingsIfEmpty() {
     
     if (!hasWidgetData && !hasTheme && !hasAnyWidget) {
         try {
-            console.log('[init] localStorage пуст, загружаю settings.json...');
+            console.log(t('initLocalStorageEmpty'));
             const response = await fetch('settings.json');
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const defaults = await response.json();
@@ -3900,9 +3919,9 @@ async function loadDefaultSettingsIfEmpty() {
             applyImportedSettings(defaults);
             
             resetRuntimeState();
-            console.log('[init] Настройки из settings.json успешно применены');
+            console.log(t('initSettingsApplied'));
         } catch (err) {
-            console.warn('[init] Не удалось загрузить settings.json:', err.message);
+            console.warn(t('initSettingsFailed'), err.message);
         }
     }
 }
