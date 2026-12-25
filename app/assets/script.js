@@ -3861,19 +3861,41 @@ function enableEditMode(enable) {
 // websocket connect
 function connectWebSocket() {
     if (location.hostname.endsWith('github.io')) return;
-    if (ws && ws.readyState === WebSocket.OPEN) return;
+    // Don't create a new socket if one is already OPEN or CONNECTING
+    if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+
     const protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://';
     const wsUrl = protocol + window.location.host + '/ws';
+
+    function scheduleReconnect() {
+        if (!wsReconnectTimer) {
+            wsReconnectTimer = setTimeout(function() {
+                wsReconnectTimer = null;
+                connectWebSocket();
+            }, 5000);
+        }
+    }
+
     try {
         ws = new WebSocket(wsUrl);
         ws.binaryType = 'arraybuffer';
+
         ws.onopen = function() {
             wsConnected = true;
             updateConnectionWidgets(true);
             if (wsReconnectTimer) { clearTimeout(wsReconnectTimer); wsReconnectTimer = null; }
             wsQueue.forEach(m => ws.send(JSON.stringify(m)));
             wsQueue = [];
+
+            // Client-side JSON ping every 30s so the server sees activity
+            if (ws._pingTimer) clearInterval(ws._pingTimer);
+            ws._pingTimer = setInterval(function() {
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                    ws.send(JSON.stringify({ type: 'ping' }));
+                }
+            }, 30000);
         };
+
         ws.onmessage = function(event) {
             let message = null;
             try {
@@ -3890,17 +3912,30 @@ function connectWebSocket() {
                 if (message) handleWSMessage(message);
             } catch (e) { console.error('WS parse error', e); }
         };
+
         ws.onclose = function() {
+            if (ws && ws._pingTimer) { clearInterval(ws._pingTimer); ws._pingTimer = null; }
             wsConnected = false;
             updateConnectionWidgets(false);
-            if (!wsReconnectTimer) {
-                wsReconnectTimer = setTimeout(function() { wsReconnectTimer = null; connectWebSocket(); }, 5000);
+            scheduleReconnect();
+        };
+
+        ws.onerror = function(err) {
+            console.error('WS error', err);
+            // Safety net: force-close so onclose fires and reconnect starts
+            try {
+                if (ws && ws.readyState !== WebSocket.CLOSED && ws.readyState !== WebSocket.CLOSING) {
+                    ws.close();
+                } else {
+                    scheduleReconnect();
+                }
+            } catch (e) {
+                scheduleReconnect();
             }
         };
-        ws.onerror = function(err) { console.error('WS error', err); };
     } catch (e) {
         console.error('WS create failed', e);
-        if (!wsReconnectTimer) wsReconnectTimer = setTimeout(function() { wsReconnectTimer = null; connectWebSocket(); }, 5000);
+        scheduleReconnect();
     }
 }
 
